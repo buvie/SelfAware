@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>SelfAware</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: #f4f6fc;
+}
+header {
+  padding: 25px 20px;
+  background: #182337;
+  border-bottom: 1px solid #29374d;
+}
+header h1 { margin: 0; font-size: 27px; }
+header p { color: #9eacc3; margin-bottom: 0; }
+main { padding: 20px; max-width: 700px; margin: auto; }
+.welcome { margin-bottom: 25px; }
+.welcome h2 { font-size: 24px; }
+.welcome p { color: #aab6c9; }
+.card {
+  background: #1b293e;
+  border: 1px solid #2d3d55;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.card h3 { margin-top: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tile {
+  background: #1b293e;
+  border: 1px solid #30415b;
+  border-radius: 14px;
+  padding: 17px 12px;
+  cursor: pointer;
+  color: white;
+  text-align: left;
+}
+.tile span { display: block; font-size: 25px; margin-bottom: 10px; }
+.tile small { color: #aab6c9; }
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  background: #101827;
+  border: 1px solid #40516c;
+  border-radius: 9px;
+  color: white;
+  font-size: 15px;
+}
+button.action {
+  background: #6c8cff;
+  color: white;
+  border: 0;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.item {
+  padding: 12px 0;
+  border-bottom: 1px solid #30415b;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.item button {
+  background: #344765;
+  border: 0;
+  color: white;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.muted { color: #aab6c9; font-size: 13px; }
+nav {
+  position: sticky;
+  bottom: 0;
+  background: #182337;
+  padding: 12px 5px;
+  display: flex;
+  justify-content: space-around;
+}
+nav button {
+  background: none;
+  border: 0;
+  color: #c7d1e3;
+  font-size: 12px;
+}
+nav span { display: block; font-size: 20px; margin-bottom: 4px; }
+.section { display: none; }
+.section.active { display: block; }
+</style>
+</head>
+
+<body>
+<header>
+  <h1>🧠 SelfAware</h1>
+  <p>Know Yourself. Build Yourself. Become More.</p>
+</header>
+
+<main>
+  <section id="home" class="section active">
+    <div class="welcome">
+      <h2>Welcome to your new beginning.</h2>
+      <p>Small steps. Consistent progress. A better you.</p>
+      <p id="today"></p>
+    </div>
+
+    <div class="card">
+      <h3>🎯 Your Mission</h3>
+      <p>Become the best version of yourself.</p>
+      <p class="muted">Every day is another opportunity to grow.</p>
+    </div>
+
+    <h3>Your Personal Universe</h3>
+    <div class="grid">
+      <button class="tile" onclick="show('goals')">
+        <span>🎯</span>Goals<br><small>Build your future</small>
+      </button>
+      <button class="tile" onclick="show('habits')">
+        <span>🔥</span>Habits<br><small>Build consistency</small>
+      </button>
+      <button class="tile" onclick="show('study')">
+        <span>📚</span>Study Hub<br><small>Learn and revise</small>
+      </button>
+      <button class="tile" onclick="show('career')">
+        <span>🚀</span>Career Hub<br><small>Plan your career</small>
+      </button>
+      <button class="tile" onclick="show('reflection')">
+        <span>🪞</span>Self Reflection<br><small>Understand yourself</small>
+      </button>
+      <button class="tile" onclick="show('progress')">
+        <span>📊</span>Progress<br><small>Track your growth</small>
+      </button>
+    </div>
+  </section>
+
+  <section id="goals" class="section">
+    <h2>🎯 Goals</h2>
+    <div class="card">
+      <input id="goalInput" placeholder="Enter a goal">
+      <button class="action" onclick="add('goals','goalInput')">Add Goal</button>
+      <div id="goalList"></div>
+    </div>
+  </section>
+
+  <section id="habits" class="section">
+    <h2>🔥 Habits</h2>
+    <div class="card">
+      <input id="habitInput" placeholder="Enter a habit">
+      <button class="action" onclick="add('habits','habitInput')">Add Habit</button>
+      <div id="habitList"></div>
+    </div>
+  </section>
+
+  <section id="study" class="section">
+    <h2>📚 Study Hub</h2>
+    <div class="card">
+      <input id="studyInput" placeholder="Subject or study task">
+      <button class="action" onclick="add('study','studyInput')">Add Study Task</button>
+      <div id="studyList"></div>
+    </div>
+  </section>
+
+  <section id="career" class="section">
+    <h2>🚀 Career Hub</h2>
+    <div class="card">
+      <input id="careerInput" placeholder="Skill or career milestone">
+      <button class="action" onclick="add('career','careerInput')">Add Milestone</button>
+      <div id="careerList"></div>
+    </div>
+  </section>
+
+  <section id="reflection" class="section">
+    <h2>🪞 Self Reflection</h2>
+    <div class="card">
+      <p>What did I achieve today?</p>
+      <textarea id="reflectionInput" rows="4" placeholder="Write your thoughts..."></textarea>
+      <button class="action" onclick="saveReflection()">Save Reflection</button>
+      <p id="savedReflection" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="progress" class="section">
+    <h2>📊 Your Progress</h2>
+    <div class="card">
+      <h3 id="total">0</h3>
+      <p class="muted">Total items created</p>
+      <h3 id="completed">0</h3>
+      <p class="muted">Completed items</p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button onclick="show('home')"><span>🏠</span>Home</button>
+  <button onclick="show('goals')"><span>🎯</span>Goals</button>
+  <button onclick="show('study')"><span>📚</span>Study</button>
+  <button onclick="show('progress')"><span>📊</span>Progress</button>
+</nav>
+
+<script>
+const keys = ['goals','habits','study','career'];
+let data = {};
+
+keys.forEach(k => {
+  data[k] = JSON.parse(localStorage.getItem(k) || '[]');
+});
+
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  render();
+}
+
+function save() {
+  keys.forEach(k => localStorage.setItem(k, JSON.stringify(data[k])));
+}
+
+function add(type, inputId) {
+  const input = document.getElementById(inputId);
+  const value = input.value.trim();
+  if (!value) return;
+  data[type].push({text:value, done:false});
+  input.value = '';
+  save();
+  render();
+}
+
+function toggle(type, index) {
+  data[type][index].done = !data[type][index].done;
+  save();
+  render();
+}
+
+function remove(type, index) {
+  data[type].splice(index,1);
+  save();
+  render();
+}
+
+function render() {
+  keys.forEach(type => {
+    const list = document.getElementById(type.slice(0,-1) + 'List') ||
+      document.getElementById(type === 'goals' ? 'goalList' :
+      type === 'habits' ? 'habitList' :
+      type === 'study' ? 'studyList' : 'careerList');
+
+    if (!list) return;
+    list.innerHTML = '';
+    data[type].forEach((item,i) => {
+      const div = document.createElement('div');
+      div.className = 'item';
+      const label = document.createElement('span');
+      label.textContent = (item.done ? '✅ ' : '⬜ ') + item.text;
+      if(item.done) label.style.textDecoration = 'line-through';
+      const actions = document.createElement('span');
+      const done = document.createElement('button');
+      done.textContent = '✓';
+      done.onclick = () => toggle(type,i);
+      const del = document.createElement('button');
+      del.textContent = '×';
+      del.onclick = () => remove(type,i);
+      actions.append(done,del);
+      div.append(label,actions);
+      list.append(div);
+    });
+  });
+
+  const all = keys.flatMap(k => data[k]);
+  document.getElementById('total').textContent = all.length;
+  document.getElementById('completed').textContent =
+    all.filter(x => x.done).length;
+}
+
+function saveReflection() {
+  localStorage.setItem('reflection', document.getElementById('reflectionInput').value);
+  document.getElementById('savedReflection').textContent = 'Reflection saved!';
+}
+
+document.getElementById('today').textContent =
+  new Date().toDateString();
+
+document.getElementById('reflectionInput').value =
+  localStorage.getItem('reflection') || '';
+
+render();
+</script>
+</body>
+</html>
